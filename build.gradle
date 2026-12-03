@@ -1,0 +1,4 @@
+// مشروع "أسفلت العالم" — لعبة قيادة بثلاثة أبعاد داخل تطبيق أندرويد (Java)
+plugins {
+    id 'com.android.application' version '8.5.2' apply false
+}
