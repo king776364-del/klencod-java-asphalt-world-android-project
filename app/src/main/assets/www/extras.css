@@ -41,3 +41,8 @@
 #aw-set input[type=range]{width:100%}
 #aw-set canvas{width:100%;max-width:260px;height:auto;display:block;margin:0 auto;background:radial-gradient(circle,#1a2236,#0a0f1b);border-radius:12px}
 #aw-set .done{margin-top:10px;width:100%;padding:12px;border:0;border-radius:12px;background:linear-gradient(90deg,#e7a82a,#ffd27a);color:#241600;font-weight:800;font-size:16px}
+
+#aw-start{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:max(16px,env(safe-area-inset-left));z-index:9000;display:none;align-items:center;justify-content:center;
+  padding:0 26px;height:60px;border:0;border-radius:16px;background:linear-gradient(90deg,#e7a82a,#ffd27a);color:#241600;font-size:19px;font-weight:800;
+  box-shadow:0 6px 28px rgba(255,190,70,.45);font-family:Tahoma,"Noto Sans Arabic",sans-serif;-webkit-tap-highlight-color:transparent}
+#aw-start:active{transform:scale(.96)}

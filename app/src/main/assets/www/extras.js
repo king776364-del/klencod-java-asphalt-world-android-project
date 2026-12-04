@@ -168,6 +168,26 @@
     gear.style.display = (!playing && !splashOn && !panel.classList.contains("open")) ? "flex" : "none";
   }, 400);
 
-  function init() { splash(); build(); }
+  /* زر بدء ثابت يظهر دائماً في القائمة (يضغط زر "ابدأ من ..." الأصلي) */
+  var startBtn;
+  function buildStart() {
+    startBtn = el('<button id="aw-start">🏁 ابدأ القيادة</button>');
+    document.body.appendChild(startBtn);
+    startBtn.addEventListener("click", function () {
+      var all = document.querySelectorAll("button");
+      for (var i = 0; i < all.length; i++) { if (/^\s*ابدأ من/.test(all[i].innerText || "")) { all[i].click(); return; } }
+    });
+  }
+  setInterval(function () {
+    if (!startBtn) return;
+    var playing = !!document.querySelector("canvas:not(#aw-prev)");
+    var on = !playing && !document.getElementById("aw-splash") && !panel.classList.contains("open");
+    var orig = null, all = document.querySelectorAll("button");
+    for (var i = 0; i < all.length; i++) { if (/^\s*ابدأ من/.test(all[i].innerText || "")) { orig = all[i]; break; } }
+    startBtn.style.display = (on && orig) ? "flex" : "none";
+    if (orig) startBtn.textContent = "🏁 " + orig.innerText.trim();
+  }, 400);
+
+  function init() { splash(); build(); buildStart(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
